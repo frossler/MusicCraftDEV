@@ -39,12 +39,30 @@ function frameScene() {
 
 const sectionBadges = {"shop": "shop-header-back.png", "workshop": "workshop-header-back.png"};
 let lastSection = 'shop';
+const sceneLayers = [document.querySelector('.workshop-art'), document.querySelector('.panorama')];
+let workshopVisit = 0;
+
+async function syncWorkshopForm(entering) {
+  const visit = ++workshopVisit;
+  stage.classList.remove('workshop-ready');
+  if (!entering) return;
+
+  // getAnimations flushes the route's style change and includes reversed transitions.
+  const transitions = sceneLayers.flatMap(layer => layer.getAnimations())
+    .filter(animation => animation.transitionProperty === 'transform');
+  await Promise.allSettled(transitions.map(animation => animation.finished));
+  if (visit === workshopVisit && location.hash === '#workshop') {
+    stage.classList.add('workshop-ready');
+  }
+}
+
 function syncView(moveFocus) {
   const route = location.hash.slice(1);
   const inside = route === 'shop' || route === 'workshop';
   stage.classList.toggle('is-shop', route === 'shop');
   stage.classList.toggle('is-workshop', route === 'workshop');
   stage.classList.toggle('inside', inside);
+  syncWorkshopForm(route === 'workshop');
   if (inside) {
     lastSection = route;
     const badge = document.querySelector('#sectionTitle');
