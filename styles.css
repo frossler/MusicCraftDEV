@@ -438,7 +438,8 @@ a.road-sign:hover img { filter: brightness(1.08); }
 
 @media (min-width: 601px) {
   .workshop-art {
-    background-size: contain;
+    background-size: cover;
+    background-position: left top;
     background-color: #151310;
   }
 }
