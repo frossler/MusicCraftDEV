@@ -425,3 +425,13 @@ a.road-sign:hover img { filter: brightness(1.08); }
   .workshop-tools .workshop-send { grid-column: 1 / -1; justify-self: center; width: 5.8em; }
   .workshop-form textarea { height: clamp(62px, 10.8vh, 104px); }
 }
+
+@media (min-width: 601px) {
+  .workshop-form {
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-weight: 500;
+    text-shadow: 0 1px 2px #211810;
+  }
+  .workshop-form h1 { font-weight: 600; }
+  .workshop-tools button { text-shadow: none; }
+}
