@@ -71,3 +71,65 @@ selector.addEventListener('change', () => selectPeriod(selector.value));
 document.addEventListener('musiccraft:scenechange', e => selectPeriod(e.detail?.period));
 window.addEventListener('resize', frameScene);
 window.addEventListener('hashchange', () => syncView(true));
+
+const requestForm = document.getElementById('serviceRequest');
+const cameraInput = document.getElementById('cameraFile');
+const galleryInput = document.getElementById('galleryFiles');
+const selectedPhotos = [];
+const photoLimit = 5;
+const statusText = document.getElementById('requestStatus');
+
+function renderPhotos() {
+  const list = document.getElementById('selectedPhotos');
+  list.replaceChildren();
+  selectedPhotos.forEach((file, index) => {
+    const item = document.createElement('li');
+    item.append(file.name);
+    const remove = document.createElement('button');
+    remove.type = 'button';
+    remove.textContent = 'Remove';
+    remove.setAttribute('aria-label', 'Remove ' + file.name);
+    remove.addEventListener('click', () => {
+      selectedPhotos.splice(index, 1);
+      statusText.textContent = '';
+      renderPhotos();
+      (list.querySelector('button') || document.getElementById('uploadPhotos')).focus();
+    });
+    item.append(remove);
+    list.append(item);
+  });
+  document.getElementById('photoCount').textContent = selectedPhotos.length + '/' + photoLimit;
+}
+
+function addPhotos(event) {
+  const input = event.target;
+  const files = Array.from(input.files);
+  const photos = files.filter(file => file.type.startsWith('image/') ||
+    (!file.type && /\.(jpe?g|png|webp|gif|avif|heic|heif)$/i.test(file.name)));
+  const accepted = photos.slice(0, photoLimit - selectedPhotos.length);
+  selectedPhotos.push(...accepted);
+  const notes = [];
+  if (photos.length < files.length) notes.push('Choose image files only.');
+  if (accepted.length < photos.length) notes.push('Up to five photos per request.');
+  statusText.textContent = notes.join(' ');
+  input.value = '';
+  renderPhotos();
+}
+
+function choosePhotos(input) {
+  if (selectedPhotos.length === photoLimit) {
+    statusText.textContent = 'Remove a photo before adding another.';
+    return;
+  }
+  input.click();
+}
+
+document.getElementById('takePhoto').addEventListener('click', () => choosePhotos(cameraInput));
+document.getElementById('uploadPhotos').addEventListener('click', () => choosePhotos(galleryInput));
+cameraInput.addEventListener('change', addPhotos);
+galleryInput.addEventListener('change', addPhotos);
+requestForm.addEventListener('submit', event => {
+  event.preventDefault();
+  statusText.textContent = 'Demo only. Your request and photos have not been sent.';
+  statusText.scrollIntoView({block: 'nearest'});
+});

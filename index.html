@@ -47,6 +47,26 @@
           </div>
         
         </header>
+        <div class="workshop-scroll">
+          <form class="workshop-form" id="serviceRequest" lang="en" aria-labelledby="contactTitle">
+            <h1 id="contactTitle">Contact Us:</h1>
+            <div class="workshop-pair">
+              <label>Name<input name="name" autocomplete="name" required></label>
+              <label>Phone<input name="phone" type="tel" autocomplete="tel" required></label>
+            </div>
+            <label>Service Request / Quote<textarea name="request" rows="3" required></textarea></label>
+            <div class="workshop-count"><span>Photos (optional)</span><output id="photoCount" aria-live="polite">0/5</output></div>
+            <div class="workshop-tools">
+              <button type="button" id="takePhoto"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h4l2-3h6l2 3h4v13H3z"/><circle cx="12" cy="13" r="4"/></svg>Take</button>
+              <button type="button" id="uploadPhotos"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="3" width="20" height="18" rx="2"/><circle cx="8" cy="9" r="1.5"/><path d="m4 19 6-6 3 2 4-6 5 7"/></svg>Upload</button>
+              <button class="workshop-send" type="submit">Send</button>
+            </div>
+            <input type="file" id="cameraFile" accept="image/*" capture="environment" hidden>
+            <input type="file" id="galleryFiles" accept="image/*" multiple hidden>
+            <ul id="selectedPhotos" aria-label="Selected photos"></ul>
+            <p id="requestStatus" role="status"></p>
+          </form>
+        </div>
       </section>
       <select id="period" aria-label="Horario de la demo"><option value="dawn">Amanecer</option><option value="day">Mediodía</option><option value="sunset">Atardecer</option><option value="night">Noche</option></select>
     </main>
