@@ -21,7 +21,7 @@ function frameScene() {
     : Math.max(width / 1672, height / 2400);
   const sceneWidth = 1672 * scale;
   const sceneHeight = 2941 * scale;
-  const foreground = isMobile ? Math.min(height * .14, 104) : 0;
+  const foreground = isMobile ? Math.min(250, Math.max(186, height * .285)) : 0;
   stage.style.setProperty('--foreground', foreground + 'px');
   const skyFraction = .62;
   const extraSky = isMobile ? Math.max(0, height * 1.12 - sceneHeight * skyFraction) : 0;

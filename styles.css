@@ -338,9 +338,12 @@ a.road-sign:hover img { filter: brightness(1.08); }
     pointer-events: none;
   }
   .home-screen .road-signs {
-    left: 55%; top: 40%; bottom: auto;
-    transform: translate(-50%, -50%);
-    width: min(218px, 60vw);
+    left: 50%;
+    top: calc(100% - var(--foreground) + 8px);
+    bottom: auto;
+    transform: translateX(-50%);
+    width: min(218px, 52vw);
+    gap: 10px;
   }
   .home-screen .home-header {
     top: auto; bottom: max(16px, env(safe-area-inset-bottom));
@@ -356,28 +359,6 @@ a.road-sign:hover img { filter: brightness(1.08); }
   .transition-stage:not(.inside) #period {
     top: max(12px, env(safe-area-inset-top)); bottom: auto;
   }
-  .road-sign { position: relative; }
-  .road-sign::before {
-    content: "";
-    position: absolute;
-    top: 50%; left: 96%;
-    width: 55vw; height: 8px;
-    transform: translateY(-50%);
-    background:
-      repeating-linear-gradient(102deg, transparent 0 19px, #76654a45 20px, transparent 22px 37px),
-      linear-gradient(#7e7564, #d9d4c6 18%, #f7f2e5 38%, #c9c2b0 67%, #877f71);
-    border-block: 1px solid #756a56;
-    pointer-events: none;
-  }
-  .road-sign::after {
-    content: "";
-    position: absolute; left: 103%; top: 50%;
-    width: 6px; height: 12px; transform: translateY(-50%);
-    border-radius: 2px;
-    background: linear-gradient(90deg, #766a55, #e6deca 40%, #aa9d86 75%, #6c614e);
-    pointer-events: none;
-  }
-  .road-sign img { position: relative; }
   .is-workshop .shop-brand { display: none; }
   .workshop-art {
     background-color: #151310;
